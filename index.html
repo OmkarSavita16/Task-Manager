@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white">
+
+    <header class="flex flex-col items-center p-6">
+        <h1 class="text-3xl font-bold">Task Manager ✅</h1>
+        <form id="taskForm" class="flex flex-col gap-4 p-6 bg-gray-800 rounded-lg shadow-lg w-full max-w-md">
+            <input type="text" id="taskTitle" placeholder="Task Title..." class="bg-gray-700 p-3 rounded-md text-white outline-none focus:ring-2 focus:ring-blue-500" required>
+            <input type="text" id="taskDescription" placeholder="Description..." class="bg-gray-700 p-3 rounded-md text-white outline-none focus:ring-2 focus:ring-blue-500" required>
+            <input type="date" id="taskDate" class="bg-gray-700 p-3 rounded-md text-white outline-none focus:ring-2 focus:ring-blue-500" required>
+            
+            <label class="text-white font-semibold">Priority:</label>
+            <select id="taskPriority" class="bg-gray-800 text-white p-3 rounded-lg">
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+            </select>
+            
+            <button type="submit" id="submitBtn" class="bg-blue-600 p-3 rounded-md text-white hover:bg-blue-700">Add Task</button>
+        </form>
+    </header>
+    
+    <main class="flex justify-center items-start gap-6 p-4 flex-wrap">
+
+        <div class="w-full max-w-md">
+            <h2 class="text-2xl font-bold text-center bg-gradient-to-r from-purple-500 to-indigo-600 p-4 rounded-xl shadow-lg text-white">
+                📋 Pending Tasks
+            </h2>
+            <section id="pendingTasks" class="flex flex-col gap-4 mt-4 p-2"></section>
+        </div>
+    
+        <div class="w-full max-w-md">
+            <h2 class="text-2xl font-bold text-center bg-gradient-to-r from-green-500 to-teal-600 p-4 rounded-xl shadow-lg text-white">
+                ✅ Completed Tasks
+            </h2>
+            <section id="completedTasks" class="flex flex-col gap-4 mt-4 p-2"></section>
+        </div>
+    </main>
+    
+    
+    <script src="script.js"></script>
+</body>
+</html>
